@@ -6,3 +6,4 @@ timeout = 120
 accesslog = "-"
 errorlog = "-"
 loglevel = "info"
+preload_app = True  # init_db/migração roda uma vez só, antes de abrir os 2 workers

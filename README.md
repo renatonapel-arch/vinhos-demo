@@ -21,8 +21,6 @@ Abre em http://localhost:9111 (ou a porta escolhida).
 
 ## Endpoints REST
 - `GET /api/vinhos` · `POST /api/vinhos` · `PUT /api/vinhos/:id` · `DELETE /api/vinhos/:id`
-- `POST /api/vinhos/:id/estoque` (body: `{"delta": 1}`)
-- `POST /api/vinhos/:id/consumir` (body: `{"rating": 4.3, "notas": "...", "data": "2026-07-21"}`)
 - `POST /api/vinhos/:id/foto` (multipart, campo `file`)
 - `GET /api/vivino?url=https://www.vivino.com/wines/<id>` — scrape real
 - `GET /api/backups` — lista snapshots do banco

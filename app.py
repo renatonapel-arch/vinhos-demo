@@ -78,17 +78,27 @@ def init_db():
       avaliacoes_vivino INTEGER,
       id_vivino TEXT,
       classificacao TEXT,
+      minha_nota REAL,
+      tomei_onde TEXT,
+      tomei_em TEXT,
+      link_vivino TEXT,
       created_at TEXT DEFAULT CURRENT_TIMESTAMP,
       updated_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
     """)
     con.commit()
-    # Migração leve para bancos já existentes (criados antes deste campo existir).
-    try:
-        con.execute("ALTER TABLE vinho ADD COLUMN classificacao TEXT")
+    # Migração leve para bancos já existentes (criados antes destes campos existirem).
+    existentes = {r["name"] for r in con.execute("PRAGMA table_info(vinho)")}
+    novas = [(c, t) for c, t in (("classificacao", "TEXT"), ("minha_nota", "REAL"),
+                                 ("tomei_onde", "TEXT"), ("tomei_em", "TEXT"), ("link_vivino", "TEXT")) if c not in existentes]
+    if novas:
+        backup_db("antes-migrar")
+        for col, tipo in novas:
+            con.execute(f"ALTER TABLE vinho ADD COLUMN {col} {tipo}")
+        if "minha_nota" not in existentes:
+            # `rating` vinha copiado do Vivino; só é nota do Renato quando difere dele.
+            con.execute("UPDATE vinho SET minha_nota = rating WHERE rating IS NOT NULL AND rating IS NOT rating_vivino")
         con.commit()
-    except sqlite3.OperationalError:
-        pass  # coluna já existe
     con.close()
 
 
@@ -145,8 +155,9 @@ def scrape_vivino(url):
     })
     with urllib.request.urlopen(req, timeout=15) as r:
         html = r.read().decode("utf-8", "ignore")
+        link_final = r.url  # endereço definitivo: /wines/<id> e /w/<id> usam numerações diferentes
 
-    result = {"nome": None, "produtor": None, "safra": None, "tipo": None,
+    result = {"link_vivino": link_final, "nome": None, "produtor": None, "safra": None, "tipo": None,
               "pais": None, "regiao": None, "uvas": None,
               "teor_alcoolico": None, "foto_url": None,
               "rating_vivino": None, "avaliacoes": None,
@@ -318,6 +329,7 @@ CAMPOS_EDITAVEIS = [
     "volume_ml", "teor_alcoolico", "preco_brl", "data_compra", "local_compra",
     "estoque", "rating", "status_manual", "notas_degustacao", "foto_url",
     "rating_vivino", "avaliacoes_vivino", "id_vivino", "classificacao",
+    "minha_nota", "tomei_onde", "tomei_em", "link_vivino",
 ]
 
 
@@ -342,14 +354,17 @@ def get_vinho(vid):
 @app.post("/api/vinhos")
 def create_vinho():
     payload = request.get_json(force=True) or {}
-    if not payload.get("nome") or not payload.get("produtor") or not payload.get("pais"):
-        return jsonify({"error": "nome, produtor e pais são obrigatórios"}), 422
+    if not payload.get("nome"):
+        return jsonify({"error": "nome é obrigatório"}), 422
 
     vid = uuid.uuid4().hex[:12]
     now = dt.datetime.utcnow().isoformat()
     campos = {k: payload.get(k) for k in CAMPOS_EDITAVEIS}
     campos["volume_ml"] = campos.get("volume_ml") or 750
     campos["estoque"] = campos.get("estoque") or 0
+    campos["tipo"] = campos.get("tipo") or "tinto"
+    for k in ("produtor", "pais"):  # NOT NULL no banco, opcionais no cadastro rápido
+        campos[k] = campos.get(k) or ""
 
     con = db()
     cols = ["id", "created_at", "updated_at"] + list(campos.keys())
@@ -395,49 +410,6 @@ def delete_vinho(vid):
     con.commit()
     con.close()
     return "", 204
-
-
-@app.post("/api/vinhos/<vid>/estoque")
-def ajustar_estoque(vid):
-    delta = int((request.get_json(force=True) or {}).get("delta", 0))
-    con = db()
-    row = con.execute("SELECT * FROM vinho WHERE id = ?", (vid,)).fetchone()
-    if not row:
-        con.close()
-        abort(404)
-    novo = max(0, (row["estoque"] or 0) + delta)
-    con.execute(
-        "UPDATE vinho SET estoque = ?, updated_at = ? WHERE id = ?",
-        (novo, dt.datetime.utcnow().isoformat(), vid),
-    )
-    con.commit()
-    row = con.execute("SELECT * FROM vinho WHERE id = ?", (vid,)).fetchone()
-    con.close()
-    return jsonify(row_to_dict(row))
-
-
-@app.post("/api/vinhos/<vid>/consumir")
-def consumir(vid):
-    payload = request.get_json(force=True) or {}
-    con = db()
-    row = con.execute("SELECT * FROM vinho WHERE id = ?", (vid,)).fetchone()
-    if not row:
-        con.close()
-        abort(404)
-
-    novo_estoque = max(0, (row["estoque"] or 0) - 1)
-    rating = payload.get("rating")
-    notas = payload.get("notas") or row["notas_degustacao"]
-    classificacao = payload.get("classificacao", row["classificacao"])
-    con.execute(
-        """UPDATE vinho SET estoque = ?, rating = ?, notas_degustacao = ?, classificacao = ?,
-           status_manual = NULL, updated_at = ? WHERE id = ?""",
-        (novo_estoque, rating, notas, classificacao, dt.datetime.utcnow().isoformat(), vid),
-    )
-    con.commit()
-    row = con.execute("SELECT * FROM vinho WHERE id = ?", (vid,)).fetchone()
-    con.close()
-    return jsonify(row_to_dict(row))
 
 
 @app.post("/api/vinhos/<vid>/foto")
