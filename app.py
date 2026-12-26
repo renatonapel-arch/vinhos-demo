@@ -82,6 +82,7 @@ def init_db():
       tomei_onde TEXT,
       tomei_em TEXT,
       link_vivino TEXT,
+      links_lugar TEXT,
       created_at TEXT DEFAULT CURRENT_TIMESTAMP,
       updated_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
@@ -90,7 +91,8 @@ def init_db():
     # Migração leve para bancos já existentes (criados antes destes campos existirem).
     existentes = {r["name"] for r in con.execute("PRAGMA table_info(vinho)")}
     novas = [(c, t) for c, t in (("classificacao", "TEXT"), ("minha_nota", "REAL"),
-                                 ("tomei_onde", "TEXT"), ("tomei_em", "TEXT"), ("link_vivino", "TEXT")) if c not in existentes]
+                                 ("tomei_onde", "TEXT"), ("tomei_em", "TEXT"), ("link_vivino", "TEXT"),
+                                 ("links_lugar", "TEXT")) if c not in existentes]
     if novas:
         backup_db("antes-migrar")
         for col, tipo in novas:
@@ -329,7 +331,7 @@ CAMPOS_EDITAVEIS = [
     "volume_ml", "teor_alcoolico", "preco_brl", "data_compra", "local_compra",
     "estoque", "rating", "status_manual", "notas_degustacao", "foto_url",
     "rating_vivino", "avaliacoes_vivino", "id_vivino", "classificacao",
-    "minha_nota", "tomei_onde", "tomei_em", "link_vivino",
+    "minha_nota", "tomei_onde", "tomei_em", "link_vivino", "links_lugar",
 ]
 
 

@@ -249,6 +249,7 @@ details.view-card{display:block}
 .btn-vivino{background:#a81c30;color:#fff;text-decoration:none;margin-bottom:8px}.btn-vivino:hover{background:#8d1527}.ficha-topo .btn{min-height:42px;width:100%;max-width:210px}.foto-btn .viv{color:#f0647a}
 .mais-campo{align-self:flex-start;border:0;background:none;color:var(--primary);font-weight:700;font-size:15px;min-height:40px;cursor:pointer;padding:0}
 [hidden]{display:none!important}
+.links-lugar{display:flex;flex-wrap:wrap;gap:8px}.links-lugar:empty{display:none}.links-lugar .btn{min-height:44px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -280,6 +281,8 @@ details.view-card{display:block}
   <symbol id="i-magic" viewBox="0 0 24 24"><path d="M15 4V2M15 10V8M11 6H9M17 6h-2M17.5 14.5 20 12l-2.5-2.5L15 12zM4 20l7-7"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
   <symbol id="i-spinner" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.55" opacity=".7"/></symbol>
+  <symbol id="i-maps" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
   <symbol id="i-vivino" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.476 18.034c0-1.087.889-1.989 1.988-1.989 1.1 0 1.989.902 1.989 1.989 0 1.1-.89 1.989-1.989 1.989-1.1 0-1.988-.89-1.988-1.99M12.043 24c-1.1 0-1.988-.902-1.988-1.989 0-1.099.889-1.988 1.988-1.988 1.087 0 1.989.889 1.989 1.988A2.003 2.003 0 0112.043 24M5.2 14.007c0-1.087.89-1.988 1.989-1.988 1.087 0 1.989.901 1.989 1.988 0 1.1-.902 1.989-1.99 1.989-1.098 0-1.988-.89-1.988-1.989m4.385-5.892c1.1 0 1.989.902 1.989 1.989 0 1.1-.89 1.976-1.989 1.976-1.1 0-1.988-.877-1.988-1.976 0-1.087.889-1.989 1.988-1.989m2.384-4.187c1.1 0 1.989.89 1.989 1.989 0 1.087-.89 1.988-1.989 1.988A2.003 2.003 0 019.98 5.917c0-1.1.902-1.99 1.99-1.99M14.401 0c1.1 0 1.99.89 1.99 1.989 0 1.087-.89 1.988-1.99 1.988a2.003 2.003 0 01-1.988-1.988c0-1.1.901-1.989 1.988-1.989M11.6 18.034c0 1.1-.89 1.989-1.99 1.989a1.995 1.995 0 01-1.988-1.99c0-1.086.902-1.988 1.989-1.988 1.1 0 1.989.902 1.989 1.989m-1.544-4.027c0-1.087.889-1.988 1.988-1.988 1.087 0 1.989.901 1.989 1.988 0 1.1-.902 1.989-1.989 1.989-1.1 0-1.988-.89-1.988-1.989m4.385-1.927c-1.1 0-1.99-.877-1.99-1.976 0-1.087.89-1.989 1.99-1.989 1.099 0 1.988.902 1.988 1.989 0 1.1-.89 1.976-1.988 1.976m4.36 1.927c0 1.1-.89 1.989-1.989 1.989-1.1 0-1.989-.89-1.989-1.989 0-1.087.89-1.988 1.99-1.988 1.098 0 1.988.901 1.988 1.988Z"/></symbol>
 </defs></svg>
 
@@ -464,6 +467,20 @@ function ordenar(list){
 const linkVivino = v => /^https:\/\/(www\.)?vivino\.com\//.test(v.link_vivino||'') ? v.link_vivino : 'https://www.vivino.com/search/wines?q=' + encodeURIComponent(v.nome);
 const iconeVivino = '<svg class="i viv" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vivino"/></svg>';
 
+// Links do lugar (Google Maps, Instagram, site): colados no campo "Onde e com quem", viram botões.
+const linksDe = v => String(v.links_lugar||'').split(/\s+/).filter(u => /^https?:\/\//.test(u));
+function linksLugarHTML(v){
+  return linksDe(v).map(u => {
+    const [icone, nome] = /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.|(www\.)?google\.[a-z.]+\/maps)/i.test(u) ? ['i-maps','Google Maps']
+      : /^https?:\/\/(www\.)?instagram\.com\//i.test(u) ? ['i-instagram','Instagram'] : ['i-link','Site'];
+    return `<a class="btn btn-ghost btn-sm" href="${escAttr(u)}" target="_blank" rel="noopener"><svg class="i"><use href="#${icone}"/></svg> ${nome}</a>`;
+  }).join('');
+}
+function separarLugar(texto, atual){
+  const urls = texto.match(/https?:\/\/\S+/g) || [];
+  return {tomei_onde: texto.replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim(), links_lugar: [...new Set([...linksDe(atual), ...urls])].join(' ')};
+}
+
 const semAcento = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function buscar(list, texto){
   const q = semAcento(texto).trim();
@@ -561,8 +578,9 @@ function opiniaoHTML(d){
       <label for="op-nota">Minha nota<small>de 0 a 5</small></label>
       <input id="op-nota" class="inp tnum" type="text" inputmode="decimal" autocomplete="off" placeholder="4,3" value="${fmtRating(d.minha_nota)}"/>
     </div>
-    ${campoOu('onde', 'Onde e com quem', d._pedirOnde || ondeDe(d), `<input id="op-onde" class="inp" list="lugares" autocomplete="off" placeholder="Restaurante, cidade, pessoas" value="${escAttr(ondeDe(d))}"/>
+    ${campoOu('onde', 'Onde e com quem', d._pedirOnde || ondeDe(d), `<input id="op-onde" class="inp" list="lugares" autocomplete="off" placeholder="Restaurante, pessoas ou link" value="${escAttr(ondeDe(d))}"/>
       <datalist id="lugares">${[...new Set(vinhos.map(ondeDe).map(s=>s.trim()).filter(Boolean))].map(l=>`<option value="${escAttr(l)}">`).join('')}</datalist>`)}
+    <div class="links-lugar" id="links-lugar">${linksLugarHTML(d)}</div>
   </div>`;
 }
 
@@ -580,7 +598,13 @@ function bindOpiniao(d, salvar){
   const nota = document.getElementById('op-nota');
   nota.addEventListener('input', () => parseRatingMasked(nota));
   nota.addEventListener('change', () => { const n = parseRatingMasked(nota); nota.value = fmtRating(n); salvar({minha_nota: n}); });
-  document.getElementById('op-onde').addEventListener('change', e => salvar({tomei_onde: e.target.value.trim()}));
+  document.getElementById('op-onde').addEventListener('change', e => {
+    const patch = separarLugar(e.target.value, d);
+    Object.assign(d, patch);
+    e.target.value = patch.tomei_onde;
+    document.getElementById('links-lugar').innerHTML = linksLugarHTML(d);
+    salvar(patch);
+  });
 }
 
 const chaveHTML = (id, titulo, on) => `<label class="chave" for="${id}"><span>${titulo}</span><input id="${id}" type="checkbox" role="switch" ${on?'checked':''}/></label>`;
